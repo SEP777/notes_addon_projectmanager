@@ -1,0 +1,9 @@
+{
+    "id": "projektmanagement",
+    "name": "Projektmanagement",
+    "description": "Projekte planen: Dashboard, Kanban-Board, Meilensteine, Abhängigkeiten, Statistiken und Vorlagen – mit den Aufgaben aus Notes.",
+    "version": "1.0.0",
+    "requires": "^1.0",
+    "permissions": ["notes.read", "notes.write"],
+    "per_user": true
+}

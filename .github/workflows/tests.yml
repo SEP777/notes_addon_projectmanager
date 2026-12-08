@@ -1,0 +1,64 @@
+name: tests
+
+# Prüft das Addon gegen den aktuellen Stand von Notes (main):
+# bei jedem Push, bei Pull Requests und jeden Montag – so fällt auf,
+# wenn eine neue Notes-Version das Addon bricht.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  addon:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Notes holen
+        uses: actions/checkout@v4
+        with:
+          repository: SEP777/notes
+          path: notes
+          persist-credentials: false
+
+      - name: Addon nach notes/addons/projektmanagement
+        uses: actions/checkout@v4
+        with:
+          path: notes/addons/projektmanagement
+          persist-credentials: false
+
+      - name: PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Notes einrichten (baut die Oberfläche samt Addon-Seiten)
+        working-directory: notes
+        run: composer setup
+
+      - name: Code-Stil des Addons
+        working-directory: notes
+        run: vendor/bin/pint --test addons/projektmanagement
+
+      - name: Frontend prüfen (Lint und Typen, inklusive Addon)
+        working-directory: notes
+        run: |
+          npm run check
+          npm run types:check
+
+      - name: Tests des Addons
+        working-directory: notes
+        run: php artisan test --testsuite=Addons
