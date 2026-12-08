@@ -27,6 +27,7 @@ Der Ordnername muss `projektmanagement` sein (= `id` im Manifest). Danach unter 
 | Verlauf aus `NoteSaved`/`NoteDeleted`, Aufräumen beim Löschen | `src/Listeners.php` |
 | Vorlagen (eingebaut und eigene) | `src/Templates.php` |
 | Export/Import-Block | `src/Transfer.php` |
+| Claude-Werkzeug `list-projects` (nur lesend) | `src/Tools/ListProjects.php` |
 | Modelle | `src/Models/*` |
 | Migration | `database/migrations/…_create_projektmanagement_tables.php` |
 | Seiten | `resources/js/pages/{Index,Project,Tasks,Milestones,Activity,Templates}.vue` |
@@ -93,6 +94,6 @@ Notes schließt `addons/` per `.gitignore` aus, und Tailwind 4 überspringt igno
 
 - Feste Board-Spalten; nur die Abhängigkeit „wird blockiert durch“.
 - Keine Projektfarben, keine Zeitleiste der Fortschrittsentwicklung, keine konfigurierbaren Dashboard-Kacheln.
-- Kein eigenes Claude-Werkzeug (Projekte und Aufgaben sind über die normalen Notiz-Werkzeuge erreichbar).
+- Claude liest Board, Meilensteine und Abhängigkeiten nur (`list-projects`); geändert wird über die Notiz-Werkzeuge des Kerns.
 - Der Verlauf wird auch für Konten geschrieben, die das Addon (noch) nicht eingeschaltet haben – nur eigene Zeilen, sichtbar erst nach dem Einschalten; die Schnittstelle bietet keine Prüfung „Addon an?“.
 - Alle Aufgaben eines Kontos werden pro Seitenaufruf geladen (feste Zahl an Abfragen); bei sehr vielen Aufgaben auf Abfragen pro Projekt umstellen.

@@ -57,6 +57,10 @@ Beim Anlegen wählst du eine Vorlage: **Leeres Projekt** oder **Softwareprojekt*
 
 Löschst du eine Aufgabe oder ein Projekt in Notes, verschwinden die Zusatzdaten mit (Board-Platz, Abhängigkeiten, Meilensteine des Projekts, Verknüpfungen). Die Aufgaben eines gelöschten Projekts bleiben als Notizen erhalten.
 
+## Claude
+
+Claude kann deine Projekte mit dem Werkzeug **list-projects** lesen: ohne Suchwort eine Übersicht mit Status und Fortschritt, mit Suchwort das Board eines Projekts samt Meilensteinen, Fälligkeiten und Blockaden – z. B. „Was blockiert GearTrack gerade?“. Ändern kann Claude Aufgaben über die normalen Notiz-Werkzeuge (Status, Fälligkeit, Projekt), wenn du ihm das Schreiben erlaubt hast.
+
 ## Import und Export
 
 Ein Export enthält Meilensteine, Board-Plätze, Abhängigkeiten und Verknüpfungen der exportierten Notizen; ein Export des ganzen Kontos auch deine Vorlagen. Der Verlauf wird nicht exportiert. Beim Import kommen die Daten zu den neu angelegten Notizen; ein fehlerhafter Block bricht den ganzen Import ab.
@@ -66,4 +70,4 @@ Ein Export enthält Meilensteine, Board-Plätze, Abhängigkeiten und Verknüpfun
 - Board-Spalten sind fest; eigene Spalten kommen später.
 - Nur die Abhängigkeit „wird blockiert durch“.
 - Projektfarben und eine Zeitleiste der Fortschrittsentwicklung gibt es noch nicht.
-- Claude kennt Projekte und Aufgaben über die normalen Notiz-Werkzeuge (Typ „Projekt“/„Aufgabe“), Board und Meilensteine aber noch nicht.
+- Claude kann Board, Meilensteine und Abhängigkeiten nur lesen, nicht ändern.

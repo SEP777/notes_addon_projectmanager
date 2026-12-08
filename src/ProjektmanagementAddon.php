@@ -2,11 +2,13 @@
 
 namespace Addons\Projektmanagement;
 
+use Addons\Projektmanagement\Tools\ListProjects;
 use App\Actions\Help\LoadHandbook;
 use App\Actions\Transfer\NotesFormat;
 use App\Addons\Addon;
 use App\Events\NoteDeleted;
 use App\Events\NoteSaved;
+use App\Mcp\Servers\NotesServer;
 use Illuminate\Support\Facades\Event;
 
 /**
@@ -27,6 +29,8 @@ class ProjektmanagementAddon extends Addon
 
         Event::listen(NoteSaved::class, Listeners::saved(...));
         Event::listen(NoteDeleted::class, Listeners::deleted(...));
+
+        NotesServer::register(ListProjects::class);
 
         NotesFormat::register('projektmanagement', Transfer::export(...), Transfer::import(...));
 

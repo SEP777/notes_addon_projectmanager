@@ -8,9 +8,11 @@ use Addons\Projektmanagement\Models\Dependency;
 use Addons\Projektmanagement\Models\Milestone;
 use Addons\Projektmanagement\Models\ProjectLink;
 use Addons\Projektmanagement\Models\Template;
+use Addons\Projektmanagement\Tools\ListProjects;
 use Addons\Projektmanagement\Workspace;
 use App\Actions\Transfer\ExportNotes;
 use App\Actions\Transfer\ImportNotes;
+use App\Mcp\Servers\NotesServer;
 use App\Models\Note;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
@@ -290,4 +292,21 @@ it('exports its data and imports it into another account', function () {
     $data['addons']['projektmanagement']['cards'][0]['column'] = 'kaputt';
     expect(fn () => app(ImportNotes::class)->handle($other, $data))->toThrow(ValidationException::class);
     expect($other->notes()->where('type', 'project')->count())->toBe(1);
+});
+
+it('lets Claude read the projects of the account only', function () {
+    $user = User::factory()->create();
+    $other = User::factory()->create();
+    useAddon('projektmanagement', $user, $other);
+    $project = pmProject($user, 'GearTrack');
+    $blocker = pmTask($user, $project, 'Datenmodell', ['status' => 'In Arbeit']);
+    $task = pmTask($user, $project, 'Login bauen', ['due' => '2000-01-01']);
+    Dependency::makeFor($user, ['blocker_note_id' => $blocker->id, 'task_note_id' => $task->id]);
+    pmProject($other, 'Geheimprojekt');
+
+    NotesServer::actingAs($user)->tool(ListProjects::class, [])
+        ->assertOk()->assertSee('GearTrack')->assertSee('0/2 Aufgaben erledigt')->assertDontSee('Geheimprojekt');
+    NotesServer::actingAs($user)->tool(ListProjects::class, ['query' => 'gear'])
+        ->assertOk()->assertSee('In Arbeit:')->assertSee('Login bauen')->assertSee('überfällig')->assertSee('blockiert durch: Datenmodell');
+    NotesServer::actingAs($user)->tool(ListProjects::class, ['query' => 'Geheim'])->assertSee('Kein Projekt passt.');
 });
